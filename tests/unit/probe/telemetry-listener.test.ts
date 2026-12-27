@@ -64,7 +64,7 @@ describe("validatePayload", () => {
 
   test("rejects missing timestamp", () => {
     const p = makePayload();
-    delete (p as Record<string, unknown>).timestamp;
+    delete (p as unknown as Record<string, unknown>).timestamp;
     expect(() => validatePayload(p)).toThrow("timestamp");
   });
 
@@ -80,13 +80,13 @@ describe("validatePayload", () => {
 
   test("rejects missing event_type", () => {
     const p = makePayload();
-    delete (p as Record<string, unknown>).event_type;
+    delete (p as unknown as Record<string, unknown>).event_type;
     expect(() => validatePayload(p)).toThrow("event_type");
   });
 
   test("rejects missing run_id", () => {
     const p = makePayload();
-    delete (p as Record<string, unknown>).run_id;
+    delete (p as unknown as Record<string, unknown>).run_id;
     expect(() => validatePayload(p)).toThrow("run_id");
   });
 
@@ -96,7 +96,7 @@ describe("validatePayload", () => {
 
   test("rejects missing data", () => {
     const p = makePayload();
-    delete (p as Record<string, unknown>).data;
+    delete (p as unknown as Record<string, unknown>).data;
     expect(() => validatePayload(p)).toThrow("data");
   });
 
@@ -107,7 +107,7 @@ describe("validatePayload", () => {
 
   test("rejects missing telemetry", () => {
     const p = makePayload();
-    delete (p as Record<string, unknown>).telemetry;
+    delete (p as unknown as Record<string, unknown>).telemetry;
     expect(() => validatePayload(p)).toThrow("telemetry");
   });
 
@@ -232,7 +232,7 @@ describe("createTelemetryListener", () => {
     listeners.push(listener);
 
     const bad = makePayload();
-    (bad as Record<string, unknown>).event_type = "bogus_event";
+    (bad as unknown as Record<string, unknown>).event_type = "bogus_event";
     await sendUdp(listener.port, JSON.stringify(bad));
     await new Promise((r) => setTimeout(r, SETTLE));
 
