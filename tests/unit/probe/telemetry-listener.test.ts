@@ -37,7 +37,8 @@ function makePayload(overrides: Partial<TelemetryPayload> = {}): TelemetryPayloa
 }
 
 async function sendUdp(port: number, data: string | Buffer): Promise<void> {
-  const sender = await Bun.udpSocket({ port: 0 });
+  // On Linux a closed target port answers with ECONNREFUSED, which Bun raises on the sender.
+  const sender = await Bun.udpSocket({ port: 0, socket: { error() {} } });
   senders.push(sender);
   const buf = typeof data === "string" ? Buffer.from(data) : data;
   sender.send(buf, port, "127.0.0.1");
