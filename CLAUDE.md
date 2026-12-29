@@ -134,7 +134,6 @@ All in `.env.example`. Key ones:
 - `src/app/page.tsx` — Dashboard UI (CRT terminal aesthetic)
 - `src/app/globals.css` — Dark theme with scanlines, green-on-black
 - `ROADMAP.md` — Single source of truth for versioning (v0.1–v0.5)
-- `docs/session-prompt.md` — Continuation prompt for next Claude session
 - `tests/helpers.ts` — Shared test utilities (wsUrl, waitForMessage, waitForOpen)
 - `tests/unit/hub/` — Hub unit tests (routing, db)
 - `tests/unit/probe/` — Probe unit tests (extract-json, screen-buffer, handle-command, pipe-stream, anomaly-detection, ansi-to-svg, terminal)
